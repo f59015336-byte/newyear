@@ -8,7 +8,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Segoe UI', system-ui, sans-serif;
-    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    background: #000;
     color: #fff;
     min-height: 100vh;
     overflow-x: hidden;
@@ -20,127 +20,152 @@
     position: fixed;
     top: -10px;
     color: #fff;
-    opacity: 0.8;
+    opacity: 0.4;
     pointer-events: none;
     animation: fall linear infinite;
     z-index: 1;
   }
-  @keyframes fall {
-    to { transform: translateY(110vh) rotate(360deg); }
-  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
 
-  /* Гирлянды */
+  /* Гирлянда */
   .garland {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 60px;
+    height: 50px;
     z-index: 2;
     pointer-events: none;
   }
   .garland span {
     position: absolute;
     top: 10px;
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     animation: blink 1.5s infinite;
   }
   @keyframes blink {
-    0%, 100% { opacity: 1; box-shadow: 0 0 10px currentColor; }
+    0%, 100% { opacity: 1; box-shadow: 0 0 12px currentColor; }
     50% { opacity: 0.2; box-shadow: none; }
   }
 
-  .container {
+  .wrap {
     position: relative;
     z-index: 10;
-    max-width: 600px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 80px 20px 40px;
-    text-align: center;
+    padding: 100px 30px 40px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .left {
+    flex: 1 1 500px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #ffd700;
+    color: #000;
+    font-weight: 800;
+    font-size: 1.4em;
+    padding: 6px 18px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
   }
 
   h1 {
-    font-size: 2.2em;
+    font-size: 3.2em;
+    line-height: 1.1;
+    font-weight: 900;
+    text-transform: uppercase;
     margin-bottom: 20px;
-    color: #ffd700;
-    text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
-    animation: glow 2s infinite alternate;
-  }
-  @keyframes glow {
-    from { text-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
-    to { text-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+    letter-spacing: -1px;
   }
 
-  .message {
-    font-size: 1.15em;
-    line-height: 1.7;
+  .sub {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #b0b0b0;
     margin-bottom: 30px;
-    color: #e8e8f0;
-    background: rgba(255,255,255,0.05);
-    padding: 25px;
-    border-radius: 16px;
-    border: 1px solid rgba(255,215,0,0.2);
+    max-width: 500px;
   }
 
-  /* Ёлка */
-  .tree {
-    margin: 30px auto;
-    width: 200px;
-    height: 260px;
-    position: relative;
-  }
-  .tree svg {
-    width: 100%;
-    height: 100%;
-    filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));
-  }
-
-  /* Таймер */
-  .timer {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin: 30px 0;
-  }
-  .timer-block {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,215,0,0.3);
-    border-radius: 12px;
-    padding: 15px 20px;
-    min-width: 80px;
-  }
-  .timer-num {
-    font-size: 2em;
-    font-weight: bold;
-    color: #ffd700;
-  }
-  .timer-label {
-    font-size: 0.8em;
-    color: #b8b8c8;
-    margin-top: 5px;
-  }
-
-  /* Кнопка */
   .btn {
-    background: linear-gradient(135deg, #ff6b6b, #ffd700);
+    display: inline-block;
+    background: #ffd700;
+    color: #000;
     border: none;
-    padding: 18px 50px;
+    padding: 20px 60px;
     font-size: 1.2em;
-    font-weight: bold;
-    color: #1a1a2e;
+    font-weight: 800;
     border-radius: 50px;
     cursor: pointer;
-    box-shadow: 0 8px 30px rgba(255,107,107,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 40px rgba(255,215,0,0.4);
     transition: transform 0.2s, box-shadow 0.2s;
-    margin: 10px;
+    margin-bottom: 25px;
   }
   .btn:hover {
     transform: scale(1.05);
-    box-shadow: 0 12px 40px rgba(255,107,107,0.6);
+    box-shadow: 0 0 60px rgba(255,215,0,0.7);
   }
   .btn:active { transform: scale(0.97); }
+
+  .timer-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    background: #111;
+    border: 1px solid #333;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+  }
+  .timer-label {
+    font-size: 0.9em;
+    color: #888;
+  }
+  .timer {
+    display: flex;
+    gap: 8px;
+    font-size: 1.3em;
+    font-weight: 700;
+    color: #ffd700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    font-size: 0.85em;
+    color: #666;
+  }
+
+  .right {
+    flex: 1 1 400px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .tree-card {
+    background: linear-gradient(180deg, #111 0%, #0a0a0a 100%);
+    border: 1px solid #222;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 0 80px rgba(255,215,0,0.08);
+    max-width: 400px;
+    width: 100%;
+  }
+  .tree-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,0.25));
+  }
 
   /* Сердечки */
   .heart {
@@ -155,76 +180,74 @@
     100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
   }
 
-  .footer {
-    margin-top: 40px;
-    font-size: 0.9em;
-    color: #8a94b0;
+  @media (max-width: 900px) {
+    h1 { font-size: 2.2em; }
+    .wrap { padding-top: 80px; gap: 40px; }
   }
 </style>
 </head>
 <body>
 
-<!-- Гирлянда -->
 <div class="garland" id="garland"></div>
 
-<div class="container">
-  <h1>Папа, с наступающим праздником!</h1>
+<div class="wrap">
+  <div class="left">
+    <div class="badge">С НАСТУПАЮЩИМ!</div>
+    <h1>Папа,<br>выздоравливай</h1>
+    <p class="sub">
+      Слушай врачей, отдыхай и не переживай ни о чём. Мы верим в тебя и очень ждём твоего возвращения домой. Скорейшего тебе восстановления и сил! 🎅
+    </p>
 
-  <div class="message">
-    Выздоравливай. Слушай врачей, отдыхай и не переживай ни о чём.<br>
-    Мы верим в тебя и очень ждём твоего возвращения домой.<br>
-    Скорейшего тебе восстановления и сил! 🎅
+    <button class="btn" onclick="celebrate()">Нажми</button>
+
+    <div class="timer-wrap">
+      <span class="timer-label">До Нового года:</span>
+      <div class="timer">
+        <span id="days">0</span>д
+        <span id="hours">0</span>ч
+        <span id="minutes">0</span>м
+        <span id="seconds">0</span>с
+      </div>
+    </div>
+    <div class="note">Мы тебя любим ❤️</div>
   </div>
 
-  <!-- Ёлка -->
-  <div class="tree">
-    <svg viewBox="0 0 200 260">
-      <!-- Ствол -->
-      <rect x="90" y="220" width="20" height="40" fill="#5a3a1a"/>
-      <!-- Ярусы ёлки -->
-      <polygon points="100,20 30,100 170,100" fill="#1a6b3a"/>
-      <polygon points="100,70 20,160 180,160" fill="#1a7a3a"/>
-      <polygon points="100,130 10,230 190,230" fill="#1a8a3a"/>
-      <!-- Звезда -->
-      <polygon points="100,0 105,15 120,15 108,25 112,40 100,30 88,40 92,25 80,15 95,15" fill="#ffd700"/>
-      <!-- Шары -->
-      <circle cx="70" cy="90" r="8" fill="#ff4444"/>
-      <circle cx="130" cy="100" r="8" fill="#ffd700"/>
-      <circle cx="100" cy="140" r="8" fill="#4ecdc4"/>
-      <circle cx="60" cy="150" r="8" fill="#ffd700"/>
-      <circle cx="140" cy="160" r="8" fill="#ff4444"/>
-      <circle cx="80" cy="200" r="8" fill="#4ecdc4"/>
-      <circle cx="120" cy="210" r="8" fill="#ffd700"/>
-      <!-- Огоньки -->
-      <circle cx="50" cy="110" r="4" fill="#fff" class="light"/>
-      <circle cx="150" cy="120" r="4" fill="#fff" class="light"/>
-      <circle cx="100" cy="180" r="4" fill="#fff" class="light"/>
-      <circle cx="70" cy="190" r="4" fill="#fff" class="light"/>
-      <circle cx="130" cy="190" r="4" fill="#fff" class="light"/>
-    </svg>
+  <div class="right">
+    <div class="tree-card">
+      <svg viewBox="0 0 300 400">
+        <!-- Ствол -->
+        <rect x="135" y="330" width="30" height="50" fill="#3a2a1a"/>
+        <!-- Ярусы (серебристо-зелёные) -->
+        <polygon points="150,20 40,140 260,140" fill="#2a4a3a"/>
+        <polygon points="150,90 30,220 270,220" fill="#2f5540"/>
+        <polygon points="150,170 20,330 280,330" fill="#356046"/>
+        <!-- Звезда -->
+        <polygon points="150,0 158,25 185,25 163,40 170,65 150,50 130,65 137,40 115,25 142,25" fill="#ffd700"/>
+        <!-- Белые шары -->
+        <circle cx="100" cy="110" r="14" fill="#f0f0f0"/>
+        <circle cx="200" cy="120" r="14" fill="#f0f0f0"/>
+        <circle cx="150" cy="170" r="14" fill="#f0f0f0"/>
+        <circle cx="80" cy="200" r="14" fill="#f0f0f0"/>
+        <circle cx="220" cy="210" r="14" fill="#f0f0f0"/>
+        <circle cx="110" cy="280" r="14" fill="#f0f0f0"/>
+        <circle cx="190" cy="290" r="14" fill="#f0f0f0"/>
+        <!-- Огоньки -->
+        <circle cx="70" cy="150" r="5" fill="#fff" class="light"/>
+        <circle cx="230" cy="160" r="5" fill="#fff" class="light"/>
+        <circle cx="150" cy="240" r="5" fill="#fff" class="light"/>
+        <circle cx="90" cy="250" r="5" fill="#fff" class="light"/>
+        <circle cx="210" cy="260" r="5" fill="#fff" class="light"/>
+        <circle cx="150" cy="310" r="5" fill="#fff" class="light"/>
+      </svg>
+    </div>
   </div>
-
-  <!-- Таймер -->
-  <div class="timer" id="timer">
-    <div class="timer-block"><div class="timer-num" id="days">0</div><div class="timer-label">дней</div></div>
-    <div class="timer-block"><div class="timer-num" id="hours">0</div><div class="timer-label">часов</div></div>
-    <div class="timer-block"><div class="timer-num" id="minutes">0</div><div class="timer-label">минут</div></div>
-    <div class="timer-block"><div class="timer-num" id="seconds">0</div><div class="timer-label">секунд</div></div>
-  </div>
-  <p style="color:#b8b8c8; font-size:0.9em; margin-bottom:20px;">до Нового года</p>
-
-  <!-- Кнопка -->
-  <button class="btn" onclick="celebrate()">Нажми</button>
-
-  <div class="footer">Мы тебя любим ❤️</div>
 </div>
 
-<!-- Музыка (положи music.mp3 в ту же папку) -->
 <audio id="music" src="music.mp3" loop></audio>
 
 <script>
   // Снег
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 70; i++) {
     const snow = document.createElement('div');
     snow.className = 'snow';
     snow.textContent = '❄';
@@ -237,39 +260,37 @@
 
   // Гирлянда
   const garland = document.getElementById('garland');
-  const colors = ['#ff4444', '#ffd700', '#4ecdc4', '#ff6b6b', '#a8e6cf'];
-  for (let i = 0; i < 30; i++) {
+  const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#a8e6cf', '#ff9f43'];
+  for (let i = 0; i < 32; i++) {
     const span = document.createElement('span');
-    span.style.left = (i * 3.3) + '%';
+    span.style.left = (i * 3.1) + '%';
     span.style.color = colors[i % colors.length];
     span.style.background = colors[i % colors.length];
     span.style.animationDelay = (Math.random() * 1.5) + 's';
     garland.appendChild(span);
   }
 
-  // Таймер до Нового года
+  // Таймер
   function updateTimer() {
     const now = new Date();
     const newYear = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
     const diff = newYear - now;
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    document.getElementById('days').textContent = days;
-    document.getElementById('hours').textContent = hours;
-    document.getElementById('minutes').textContent = minutes;
-    document.getElementById('seconds').textContent = seconds;
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    document.getElementById('days').textContent = d;
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(s).padStart(2, '0');
   }
   setInterval(updateTimer, 1000);
   updateTimer();
 
-  // Кнопка «Нажми» — сердечки
+  // Кнопка
   function celebrate() {
     const emojis = ['❤️', '💛', '🧡', '💚', '💙', '💜', '✨', '🎄', '🎁', '⭐'];
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 24; i++) {
       setTimeout(() => {
         const heart = document.createElement('div');
         heart.className = 'heart';
@@ -279,10 +300,8 @@
         heart.style.fontSize = (Math.random() * 1.5 + 1.5) + 'em';
         document.body.appendChild(heart);
         setTimeout(() => heart.remove(), 2000);
-      }, i * 80);
+      }, i * 70);
     }
-
-    // Запуск музыки
     const music = document.getElementById('music');
     music.play().catch(() => {});
   }
