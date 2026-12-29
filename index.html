@@ -15,7 +15,6 @@
     position: relative;
   }
 
-  /* Снег */
   .snow {
     position: fixed;
     top: -10px;
@@ -27,7 +26,6 @@
   }
   @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
 
-  /* Гирлянда */
   .garland {
     position: fixed;
     top: 0;
@@ -62,9 +60,7 @@
     flex-wrap: wrap;
   }
 
-  .left {
-    flex: 1 1 500px;
-  }
+  .left { flex: 1 1 500px; }
 
   .badge {
     display: inline-block;
@@ -127,10 +123,7 @@
     border-radius: 12px;
     margin-bottom: 15px;
   }
-  .timer-label {
-    font-size: 0.9em;
-    color: #888;
-  }
+  .timer-label { font-size: 0.9em; color: #888; }
   .timer {
     display: flex;
     gap: 8px;
@@ -140,16 +133,9 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .note {
-    font-size: 0.85em;
-    color: #666;
-  }
+  .note { font-size: 0.85em; color: #666; }
 
-  .right {
-    flex: 1 1 400px;
-    display: flex;
-    justify-content: center;
-  }
+  .right { flex: 1 1 400px; display: flex; justify-content: center; }
 
   .tree-card {
     background: linear-gradient(180deg, #111 0%, #0a0a0a 100%);
@@ -167,7 +153,6 @@
     filter: drop-shadow(0 0 20px rgba(255,215,0,0.25));
   }
 
-  /* Сердечки */
   .heart {
     position: fixed;
     font-size: 2em;
@@ -215,15 +200,11 @@
   <div class="right">
     <div class="tree-card">
       <svg viewBox="0 0 300 400">
-        <!-- Ствол -->
         <rect x="135" y="330" width="30" height="50" fill="#3a2a1a"/>
-        <!-- Ярусы (серебристо-зелёные) -->
         <polygon points="150,20 40,140 260,140" fill="#2a4a3a"/>
         <polygon points="150,90 30,220 270,220" fill="#2f5540"/>
         <polygon points="150,170 20,330 280,330" fill="#356046"/>
-        <!-- Звезда -->
         <polygon points="150,0 158,25 185,25 163,40 170,65 150,50 130,65 137,40 115,25 142,25" fill="#ffd700"/>
-        <!-- Белые шары -->
         <circle cx="100" cy="110" r="14" fill="#f0f0f0"/>
         <circle cx="200" cy="120" r="14" fill="#f0f0f0"/>
         <circle cx="150" cy="170" r="14" fill="#f0f0f0"/>
@@ -231,7 +212,6 @@
         <circle cx="220" cy="210" r="14" fill="#f0f0f0"/>
         <circle cx="110" cy="280" r="14" fill="#f0f0f0"/>
         <circle cx="190" cy="290" r="14" fill="#f0f0f0"/>
-        <!-- Огоньки -->
         <circle cx="70" cy="150" r="5" fill="#fff" class="light"/>
         <circle cx="230" cy="160" r="5" fill="#fff" class="light"/>
         <circle cx="150" cy="240" r="5" fill="#fff" class="light"/>
@@ -243,10 +223,9 @@
   </div>
 </div>
 
-<audio id="music" src="music.mp3" loop></audio>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
 
 <script>
-  // Снег
   for (let i = 0; i < 70; i++) {
     const snow = document.createElement('div');
     snow.className = 'snow';
@@ -258,7 +237,6 @@
     document.body.appendChild(snow);
   }
 
-  // Гирлянда
   const garland = document.getElementById('garland');
   const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#a8e6cf', '#ff9f43'];
   for (let i = 0; i < 32; i++) {
@@ -270,7 +248,6 @@
     garland.appendChild(span);
   }
 
-  // Таймер
   function updateTimer() {
     const now = new Date();
     const newYear = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
@@ -287,8 +264,11 @@
   setInterval(updateTimer, 1000);
   updateTimer();
 
-  // Кнопка
   function celebrate() {
+    const music = document.getElementById('music');
+    music.load();
+    music.play().catch(e => console.log('Music error:', e));
+
     const emojis = ['❤️', '💛', '🧡', '💚', '💙', '💜', '✨', '🎄', '🎁', '⭐'];
     for (let i = 0; i < 24; i++) {
       setTimeout(() => {
@@ -302,8 +282,6 @@
         setTimeout(() => heart.remove(), 2000);
       }, i * 70);
     }
-    const music = document.getElementById('music');
-    music.play().catch(() => {});
   }
 </script>
 </body>
